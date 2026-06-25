@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-space-dark: #030014;
+  --color-neon-blue: #00f0ff;
+  --color-neon-purple: #b026ff;
+  --color-neon-cyan: #047857;
+  --color-glass-white: rgba(255, 255, 255, 0.05);
+  --font-family-space: 'Inter', sans-serif;
+}
+
+/* Import Inter Font */
+body {
+  font-family: 'Inter', sans-serif;
+  color: white;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #b026ff; border-radius: 3px; }
+
+/* Smooth scrolling for the whole app */
+html { scroll-behavior: smooth; }
+
+/* 
+  SPACE OVERLAY
+  Instead of a solid background, we use a semi-transparent dark overlay.
+  This allows the Spline 3D scene to glow through the background, 
+  while keeping your text highly readable.
+*/
+.space-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(26, 11, 46, 0.6) 0%, rgba(3, 0, 20, 0.85) 60%);
+  backdrop-filter: blur(2px); /* Subtle blur blends the 3D and UI nicely */
+}
+
+/* Glow Effects */
+.glow-blue { box-shadow: 0 0 20px rgba(0, 240, 255, 0.3); }
+.glow-purple { box-shadow: 0 0 20px rgba(176, 38, 255, 0.3); }
+.text-glow { text-shadow: 0 0 10px rgba(0, 240, 255, 0.7); }
+
+/* =============================================
+   STARS & MOON BACKGROUND LAYER
+   Fixed behind the UI but in front of Spline
+   ============================================= */
+.stars-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Moon */
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5f3ce, #e8d88a 40%, #d4b84a 80%);
+  box-shadow:
+    0 0 40px rgba(245, 243, 206, 0.25),
+    0 0 80px rgba(245, 243, 206, 0.1),
+    0 0 120px rgba(245, 243, 206, 0.05);
+  opacity: 0.7;
+}
+
+.moon-glow {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 243, 206, 0.12) 0%, transparent 70%);
+  transform: scale(3);
+  pointer-events: none;
+}
+
+/* Twinkle animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes twinkle-slow {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes twinkle-fast {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Stars — positioned absolutely with varied sizes and delays */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+}
+
+.star-1  { width: 2px; height: 2px; top: 5%;   left: 12%;  animation: twinkle 3s ease-in-out infinite; }
+.star-2  { width: 3px; height: 3px; top: 12%;  left: 45%;  animation: twinkle-slow 4s ease-in-out infinite 0.5s; }
+.star-3  { width: 1px; height: 1px; top: 20%;  left: 70%;  animation: twinkle-fast 2s ease-in-out infinite 1s; }
+.star-4  { width: 2px; height: 2px; top: 28%;  left: 85%;  animation: twinkle 3.5s ease-in-out infinite 0.2s; }
+.star-5  { width: 1px; height: 1px; top: 35%;  left: 5%;   animation: twinkle-slow 5s ease-in-out infinite 1.5s; }
+.star-6  { width: 2px; height: 2px; top: 42%;  left: 55%;  animation: twinkle 2.5s ease-in-out infinite 0.8s; }
+.star-7  { width: 4px; height: 4px; top: 15%;  left: 25%;  animation: twinkle-slow 6s ease-in-out infinite 2s; box-shadow: 0 0 4px rgba(255,255,255,0.4); }
+.star-8  { width: 1px; height: 1px; top: 50%;  left: 35%;  animation: twinkle-fast 1.5s ease-in-out infinite 0.3s; }
+.star-9  { width: 2px; height: 2px; top: 60%;  left: 75%;  animation: twinkle 4s ease-in-out infinite 1.2s; }
+.star-10 { width: 1px; height: 1px; top: 68%;  left: 20%;  animation: twinkle-slow 3.5s ease-in-out infinite 0.7s; }
+.star-11 { width: 3px; height: 3px; top: 75%;  left: 88%;  animation: twinkle 3s ease-in-out infinite 0.1s; box-shadow: 0 0 3px rgba(255,255,255,0.3); }
+.star-12 { width: 1px; height: 1px; top: 82%;  left: 50%;  animation: twinkle-fast 2.5s ease-in-out infinite 1.8s; }
+.star-13 { width: 2px; height: 2px; top: 90%;  left: 8%;   animation: twinkle 4.5s ease-in-out infinite 0.4s; }
+.star-14 { width: 1px; height: 1px; top: 45%;  left: 92%;  animation: twinkle-slow 4s ease-in-out infinite 2.2s; }
+.star-15 { width: 2px; height: 2px; top: 55%;  left: 15%;  animation: twinkle 3.2s ease-in-out infinite 1.6s; }

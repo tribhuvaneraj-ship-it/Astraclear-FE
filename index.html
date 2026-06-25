@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030014" />
+    
+    <title>AstraClear AI | Generative AI Satellite Cloud Removal</title>
+    <meta name="description" content="Next-Gen AI platform that removes clouds and reconstructs hidden land surfaces from satellite imagery." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Spline 3D Viewer Script -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.97/build/spline-viewer.js"></script>
+  </head>
+  <body>
+    <!-- 
+      3D BACKGROUND LAYER
+      Fixed to the viewport, behind the React app. 
+      pointer-events: none ensures you can still click your React buttons!
+    -->
+    <spline-viewer 
+      url="https://prod.spline.design/2Xj5TdkDjofHAPxv/scene.splinecode" 
+      style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none;"
+    ></spline-viewer>
+
+    <!-- Stars & Moon Background Layer -->
+    <div class="stars-layer" aria-hidden="true">
+      <div class="star star-1"></div>
+      <div class="star star-2"></div>
+      <div class="star star-3"></div>
+      <div class="star star-4"></div>
+      <div class="star star-5"></div>
+      <div class="star star-6"></div>
+      <div class="star star-7"></div>
+      <div class="star star-8"></div>
+      <div class="star star-9"></div>
+      <div class="star star-10"></div>
+      <div class="star star-11"></div>
+      <div class="star star-12"></div>
+      <div class="star star-13"></div>
+      <div class="star star-14"></div>
+      <div class="star star-15"></div>
+      <div class="moon"></div>
+      <div class="moon-glow"></div>
+    </div>
+
+    <!-- React App Mount Point -->
+    <div id="root"></div>
+    
+    <!-- Vite Entry Point -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
